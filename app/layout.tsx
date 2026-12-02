@@ -12,34 +12,24 @@ import {
 } from "@/lib/seo";
 import { ContactModalProvider } from "@/components/ContactModal";
 
-const plusJakarta = localFont({
+const sora = localFont({
   src: [
     {
-      path: "../public/fonts/plus-jakarta-sans/PlusJakartaSans-Variable.woff2",
-      weight: "200 800",
+      path: "../public/fonts/sora/Sora-Variable.woff2",
+      weight: "100 800",
       style: "normal",
-    },
-    {
-      path: "../public/fonts/plus-jakarta-sans/PlusJakartaSans-Italic-Variable.woff2",
-      weight: "200 800",
-      style: "italic",
     },
   ],
   variable: "--font-sans",
   display: "swap",
 });
 
-const caveat = localFont({
+const gveretLevin = localFont({
   src: [
     {
-      path: "../public/fonts/arsenal/Arsenal-Italic.woff2",
+      path: "../public/fonts/gveret-levin/GveretLevin-Regular.woff2",
       weight: "400",
-      style: "italic",
-    },
-    {
-      path: "../public/fonts/arsenal/Arsenal-BoldItalic.woff2",
-      weight: "700",
-      style: "italic",
+      style: "normal",
     },
   ],
   variable: "--font-hand",
@@ -76,9 +66,35 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TravelAgency",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        description: SITE_DESCRIPTION,
+        foundingDate: "2004",
+        areaServed: "Indonesia",
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+    ],
+  };
+
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${caveat.variable}`}>
+    <html lang="en" className={`${sora.variable} ${gveretLevin.variable}`}>
       <body className="min-h-screen bg-white text-[#111111] antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <ContactModalProvider>{children}</ContactModalProvider>
       </body>
     </html>

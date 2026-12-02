@@ -22,9 +22,9 @@ export default function PackagesPage() {
       <Navbar />
       <main className="w-full overflow-x-hidden">
         {/* 1. PACKAGES HERO */}
-        <section className="relative overflow-hidden pb-12 pt-10 md:pb-16 md:pt-14">
-          <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-6 md:px-12 lg:grid-cols-12 lg:px-16">
-            <div className="lg:col-span-6">
+        <section className="relative overflow-hidden pb-12 pt-10 md:pb-20 md:pt-16 lg:flex lg:min-h-[680px] lg:items-center lg:py-24 xl:min-h-[740px]">
+          <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-10 px-6 md:px-12 lg:grid-cols-12 lg:px-16">
+            <div className="relative z-10 lg:col-span-6">
               <h1 className="text-[48px] font-medium leading-[1.08] tracking-[-0.03em] text-[#111111] sm:text-[60px] xl:text-[70px]">
                 Discover
                 <br />
@@ -37,11 +37,15 @@ export default function PackagesPage() {
               </p>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="mx-auto max-w-[640px]">
+            <div className="lg:hidden">
+              <div className="mx-auto max-w-[420px]">
                 <PackagesHeroDiamonds />
               </div>
             </div>
+          </div>
+
+          <div className="pointer-events-none absolute bottom-0 right-0 top-0 hidden lg:block">
+            <PackagesHeroDiamonds className="h-full w-auto select-none" />
           </div>
         </section>
 

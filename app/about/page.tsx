@@ -4,7 +4,13 @@ import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import ConfidenceCard from "@/components/ConfidenceCard";
 import MotionReveal from "@/components/MotionReveal";
-import { AboutHeroPhotoPuzzle } from "@/components/MandiriSvg";
+import {
+  AboutHeroMosaic,
+  AboutHeroPhotoPuzzle,
+  AboutStoryMosaic,
+  AboutValuesBottomRightMosaic,
+  AboutValuesMosaic,
+} from "@/components/MandiriSvg";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -34,21 +40,8 @@ export default function AboutPage() {
       <main className="w-full overflow-x-hidden">
         {/* 1. ABOUT HERO */}
         <section className="relative pb-16 pt-12 md:pb-24 md:pt-16">
-          {/* Top-right pixel mosaic */}
-          <div
-            className="pointer-events-none absolute right-0 top-0 z-10 hidden lg:grid lg:grid-cols-3"
-            aria-hidden="true"
-          >
-            <div className="h-20 w-20 bg-[#469E73] rounded-bl-3xl" />
-            <div className="h-20 w-20 bg-[#FDB927]" />
-            <div className="h-20 w-20 bg-[#FDB927] rounded-bl-3xl" />
-            <div className="h-20 w-20" />
-            <div className="h-20 w-20 bg-[#469E73] rounded-tl-3xl rounded-br-3xl" />
-            <div className="h-20 w-20" />
-            <div className="h-20 w-20 bg-[#FE4445] rounded-tr-3xl" />
-            <div className="h-20 w-20" />
-            <div className="h-20 w-20 bg-[#469E73] rounded-tl-3xl rounded-bl-3xl" />
-          </div>
+          {/* Top-right SVG mosaic */}
+          <AboutHeroMosaic className="pointer-events-none absolute right-0 top-0 z-10 hidden h-auto w-[280px] lg:block xl:w-[320px]" />
 
           <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-6 md:px-12 lg:grid-cols-12 lg:px-16">
             <div className="lg:col-span-6">
@@ -127,18 +120,8 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Bottom-right pixel decoration */}
-          <div
-            className="pointer-events-none absolute bottom-0 right-0 hidden lg:grid lg:grid-cols-3"
-            aria-hidden="true"
-          >
-            <div className="h-14 w-14" />
-            <div className="h-14 w-14 bg-[#469E73] rounded-tl-xl" />
-            <div className="h-14 w-14" />
-            <div className="h-14 w-14 bg-[#FE4445] rounded-tr-xl" />
-            <div className="h-14 w-14" />
-            <div className="h-14 w-14 bg-[#FE4445] rounded-tl-xl" />
-          </div>
+          {/* Bottom-right SVG decoration */}
+          <AboutStoryMosaic className="pointer-events-none absolute bottom-0 right-0 hidden h-auto w-[300px] lg:block xl:w-[350px]" />
         </section>
 
         {/* 3. BUILT AROUND BETTER JOURNEYS (VISION & MISSION) */}
@@ -181,21 +164,10 @@ export default function AboutPage() {
 
         {/* 4. WHAT WE BRING TO EVERY TRIP */}
         <section className="relative mx-auto max-w-[1440px] px-6 py-24 md:px-12 md:py-28 lg:px-16">
-          {/* Left pixel decor */}
-          <div
-            className="pointer-events-none absolute left-0 top-8 hidden lg:grid lg:grid-cols-3"
-            aria-hidden="true"
-          >
-            <div className="h-12 w-12" />
-            <div className="h-12 w-12 bg-[#FE4445]" />
-            <div className="h-12 w-12 bg-[#FE4445]" />
-            <div className="h-12 w-12 bg-[#FE4445] rounded-tr-xl" />
-            <div className="h-12 w-12" />
-            <div className="h-12 w-12 bg-[#FE4445] rounded-bl-xl" />
-            <div className="h-12 w-12 bg-[#469E73] rounded-br-xl" />
-            <div className="h-12 w-12" />
-            <div className="h-12 w-12" />
-          </div>
+          {/* Left SVG decor */}
+          <AboutValuesMosaic className="pointer-events-none absolute left-0 top-0 hidden h-auto w-[200px] lg:block xl:w-[230px]" />
+          {/* Bottom-right SVG decor */}
+          <AboutValuesBottomRightMosaic className="pointer-events-none absolute bottom-0 right-0 hidden h-auto w-[210px] lg:block xl:w-[240px]" />
 
           <h2 className="text-center text-[36px] font-medium tracking-tight text-[#111111] md:text-[48px]">
             What we bring to every trip.

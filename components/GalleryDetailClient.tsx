@@ -6,7 +6,15 @@ import { useState } from "react";
 import type { GalleryItem } from "@/lib/types";
 import { useContactModal } from "@/components/ContactModal";
 
-export default function GalleryDetailClient({ item }: { item: GalleryItem }) {
+export default function GalleryDetailClient({
+  item,
+  backHref = "/gallery",
+  backLabel = "Back to Gallery",
+}: {
+  item: GalleryItem;
+  backHref?: string;
+  backLabel?: string;
+}) {
   const { openModal } = useContactModal();
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
   const [tIdx, setTIdx] = useState(0);
@@ -35,7 +43,7 @@ export default function GalleryDetailClient({ item }: { item: GalleryItem }) {
         {/* BACK BUTTON */}
         <div className="mb-5">
           <Link
-            href="/gallery"
+            href={backHref}
             className="inline-flex items-center gap-2 rounded-full border border-[#E0E0E0] bg-white px-5 py-2 text-[13px] font-medium text-[#222222] shadow-xs transition-all duration-200 hover:-translate-x-0.5 hover:border-[#111111] hover:text-[#111111]"
           >
             <svg
@@ -51,7 +59,7 @@ export default function GalleryDetailClient({ item }: { item: GalleryItem }) {
               <path d="M19 12H5" />
               <path d="m12 19-7-7 7-7" />
             </svg>
-            Back to Gallery
+            {backLabel}
           </Link>
         </div>
 
@@ -71,7 +79,7 @@ export default function GalleryDetailClient({ item }: { item: GalleryItem }) {
           <div className="absolute inset-x-4 bottom-5 rounded-[22px] bg-white px-6 py-5 shadow-xl md:inset-x-10 md:bottom-8 md:px-10 md:py-6">
             <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
               <div className="flex flex-wrap items-baseline gap-3">
-                <span className="font-hand text-[34px] font-semibold leading-none text-[#111111] md:text-[44px]">
+                <span className="font-hand text-[34px] font-normal leading-none text-[#111111] md:text-[44px]">
                   {item.tripLabel}
                 </span>
                 <span className="text-[34px] font-semibold leading-none tracking-tight text-[#FE4445] md:text-[44px]">

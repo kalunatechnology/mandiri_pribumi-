@@ -1,4 +1,5 @@
 import React from "react";
+import { ConfidenceCardMosaic } from "@/components/MandiriSvg";
 
 export interface ConfidenceCardProps {
   handLabel: string;
@@ -19,6 +20,8 @@ export default function ConfidenceCard({
   rotateClass,
   compact = false,
 }: ConfidenceCardProps) {
+  const fillColor = pixelClass.match(/\[([^\]]+)\]/)?.[1] ?? "currentColor";
+
   return (
     <div
       className={`group relative flex flex-col justify-between overflow-hidden rounded-[22px] p-7 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1.5 hover:rotate-0 hover:shadow-[0_14px_30px_rgba(0,0,0,0.08)] ${bgClass} ${rotateClass} ${
@@ -27,7 +30,7 @@ export default function ConfidenceCard({
     >
       <div className="relative z-10">
         <p
-          className={`font-hand font-semibold leading-tight text-[#111111] ${
+          className={`font-hand font-normal leading-tight text-[#111111] ${
             compact ? "text-[42px]" : "text-[26px]"
           }`}
         >
@@ -45,31 +48,11 @@ export default function ConfidenceCard({
         )}
       </div>
 
-      {/* Bottom-right pixel mosaic pattern matching SVG */}
-      <div
-        className="pointer-events-none absolute bottom-0 right-0 grid grid-cols-4 gap-0"
-        aria-hidden="true"
-      >
-        <div className="h-7 w-7" />
-        <div className="h-7 w-7" />
-        <div className="h-7 w-7" />
-        <div className={`h-7 w-7 rounded-tl-lg ${pixelClass}`} />
-
-        <div className="h-7 w-7" />
-        <div className="h-7 w-7" />
-        <div className={`h-7 w-7 rounded-tl-lg ${pixelClass}`} />
-        <div className="h-7 w-7" />
-
-        <div className={`h-7 w-7 rounded-tl-lg ${pixelClass}`} />
-        <div className="h-7 w-7" />
-        <div className={`h-7 w-7 rounded-tr-lg ${pixelClass}`} />
-        <div className={`h-7 w-7 ${pixelClass}`} />
-
-        <div className="h-7 w-7" />
-        <div className={`h-7 w-7 rounded-tl-lg ${pixelClass}`} />
-        <div className={`h-7 w-7 ${pixelClass}`} />
-        <div className={`h-7 w-7 ${pixelClass}`} />
-      </div>
+      {/* Bottom-right SVG mosaic pattern */}
+      <ConfidenceCardMosaic
+        color={fillColor}
+        className="pointer-events-none absolute bottom-0 right-0 h-28 w-28"
+      />
     </div>
   );
 }

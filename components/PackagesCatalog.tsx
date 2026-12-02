@@ -3,7 +3,6 @@
 import { useState } from "react";
 import type { PackageCategory, TravelPackage } from "@/lib/types";
 import PackageCard from "@/components/PackageCard";
-import PackageDetailModal from "@/components/PackageDetailModal";
 
 const categories: ("All" | PackageCategory)[] = [
   "All",
@@ -15,7 +14,6 @@ const categories: ("All" | PackageCategory)[] = [
 
 export default function PackagesCatalog({ packages }: { packages: TravelPackage[] }) {
   const [activeCategory, setActiveCategory] = useState<"All" | PackageCategory>("All");
-  const [selected, setSelected] = useState<TravelPackage | null>(null);
 
   const filtered =
     activeCategory === "All"
@@ -52,7 +50,7 @@ export default function PackagesCatalog({ packages }: { packages: TravelPackage[
 
       <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map((pkg) => (
-          <PackageCard key={pkg.id} pkg={pkg} onSelect={setSelected} />
+          <PackageCard key={pkg.id} pkg={pkg} />
         ))}
       </div>
 
@@ -60,8 +58,6 @@ export default function PackagesCatalog({ packages }: { packages: TravelPackage[
         Packages shown are examples and can be customized. Contact our team for
         details, current options, and availability.
       </p>
-
-      <PackageDetailModal pkg={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }

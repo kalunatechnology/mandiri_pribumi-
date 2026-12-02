@@ -12,6 +12,7 @@ import {
   CompassIcon,
   HeroPhotoPuzzle,
   HomeAboutPhotoPuzzle,
+  HomeHeroMosaic,
   ThreeDiamondsBadge,
 } from "@/components/MandiriSvg";
 import { listActivePackages } from "@/data/repositories/packages";
@@ -35,21 +36,8 @@ export default function HomePage() {
       <main className="w-full overflow-x-hidden">
         {/* 1. HERO SECTION */}
         <section className="hero-grid-bg relative pb-12 pt-10 md:pt-14">
-          {/* Top-right decorative pixel blocks */}
-          <div
-            className="pointer-events-none absolute right-0 top-0 hidden lg:grid lg:grid-cols-3"
-            aria-hidden="true"
-          >
-            <div className="h-16 w-16 bg-[#FDB927] rounded-bl-3xl" />
-            <div className="h-16 w-16 bg-[#469E73] rounded-bl-2xl" />
-            <div className="h-16 w-16 bg-[#FE4445]" />
-            <div className="h-16 w-16" />
-            <div className="h-16 w-16 bg-[#469E73] rounded-tl-2xl" />
-            <div className="h-16 w-16 bg-[#FE4445] rounded-bl-2xl" />
-            <div className="h-16 w-16" />
-            <div className="h-16 w-16" />
-            <div className="h-16 w-16 bg-[#FE4445] rounded-bl-2xl" />
-          </div>
+          {/* Top-right decorative SVG mosaic */}
+          <HomeHeroMosaic className="pointer-events-none absolute right-0 top-0 hidden h-auto w-[280px] lg:block xl:w-[330px]" />
 
           <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-6 md:px-12 lg:grid-cols-12 lg:px-16">
             {/* Left Copy */}

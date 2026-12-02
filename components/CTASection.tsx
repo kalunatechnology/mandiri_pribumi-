@@ -1,6 +1,7 @@
 "use client";
 
 import { useContactModal } from "@/components/ContactModal";
+import { CtaRightMosaic, CtaTopLeftMosaic } from "@/components/MandiriSvg";
 
 export default function CTASection({
   titleLine1 = "Ready for your next",
@@ -17,37 +18,11 @@ export default function CTASection({
 
   return (
     <section className="relative overflow-hidden bg-[#FE4445] py-24 text-center text-white md:py-28">
-      {/* Top-left pixel mosaic decoration */}
-      <div className="pointer-events-none absolute left-0 top-0 hidden md:block" aria-hidden="true">
-        <div className="grid grid-cols-4 gap-0">
-          <div className="h-14 w-14 bg-[#469E73] rounded-br-2xl" />
-          <div className="h-14 w-14 bg-[#FDB927] rounded-bl-2xl" />
-          <div className="h-14 w-14 bg-transparent" />
-          <div className="h-14 w-14 bg-transparent" />
-          <div className="h-14 w-14 bg-transparent" />
-          <div className="h-14 w-14 bg-[#469E73] rounded-tr-2xl rounded-bl-2xl" />
-          <div className="h-14 w-14 bg-[#FDB927] rounded-tr-2xl rounded-br-2xl" />
-          <div className="h-14 w-14 bg-transparent" />
-          <div className="h-14 w-14 bg-white rounded-tr-2xl" />
-          <div className="h-14 w-14 bg-transparent" />
-          <div className="h-14 w-14 bg-[#469E73] rounded-tl-2xl rounded-br-2xl" />
-          <div className="h-14 w-14 bg-transparent" />
-        </div>
-      </div>
+      {/* Top-left SVG mosaic decoration from section cta about.svg */}
+      <CtaTopLeftMosaic className="pointer-events-none absolute left-0 top-0 hidden h-auto w-[240px] md:block xl:w-[300px]" />
 
-      {/* Bottom-right pixel mosaic decoration */}
-      <div className="pointer-events-none absolute bottom-0 right-0 hidden md:block" aria-hidden="true">
-        <div className="grid grid-cols-4 gap-0">
-          <div className="h-14 w-14 bg-transparent" />
-          <div className="h-14 w-14 bg-transparent" />
-          <div className="h-14 w-14 bg-[#469E73] rounded-tl-2xl rounded-br-2xl" />
-          <div className="h-14 w-14 bg-transparent" />
-          <div className="h-14 w-14 bg-white rounded-tl-2xl" />
-          <div className="h-14 w-14 bg-white rounded-tr-2xl" />
-          <div className="h-14 w-14 bg-transparent" />
-          <div className="h-14 w-14 bg-[#469E73] rounded-tl-2xl" />
-        </div>
-      </div>
+      {/* Bottom-right SVG mosaic decoration from section cta about.svg */}
+      <CtaRightMosaic className="pointer-events-none absolute bottom-0 right-0 hidden h-auto w-[300px] md:block lg:w-[380px] xl:w-[440px]" />
 
       <div className="relative z-10 mx-auto max-w-[780px] px-6">
         <h2 className="text-[40px] font-medium leading-[1.12] tracking-tight md:text-[56px]">
