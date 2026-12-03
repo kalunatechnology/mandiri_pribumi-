@@ -4,18 +4,20 @@ import { listActivePackages } from "@/data/repositories/packages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const packageUrls: MetadataRoute.Sitemap = listActivePackages().map((pkg) => ({
+
+  const staticPages: MetadataRoute.Sitemap = [
+    { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
+    { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/packages`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/gallery`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+  ];
+
+  const packagePages: MetadataRoute.Sitemap = listActivePackages().map((pkg) => ({
     url: `${SITE_URL}/packages/${pkg.slug}`,
     lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.8,
+    changeFrequency: "monthly",
+    priority: 0.7,
   }));
 
-  return [
-    { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/packages`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    ...packageUrls,
-    { url: `${SITE_URL}/gallery`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-  ];
+  return [...staticPages, ...packagePages];
 }

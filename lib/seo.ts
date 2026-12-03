@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { GalleryItem } from "@/lib/types";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.mandiripribumi.com";
@@ -32,6 +33,164 @@ export const DEFAULT_OG_IMAGE = {
   alt: "Mandiri Pribumi Tour & Travel — Create unforgettable memories",
 };
 
+/**
+ * Core navigation pillars for Google Sitelinks (SiteNavigationElement).
+ * Descriptions kept concise (110-140 chars) for clean 2-line SERP snippets.
+ */
+export const SITE_NAVIGATION_ITEMS = [
+  {
+    name: "About Us",
+    href: "/about",
+    description:
+      "Getting to know Mandiri Pribumi — founded in Bandung in 2004, bringing two decades of trusted domestic travel across Indonesia.",
+  },
+  {
+    name: "Packages",
+    href: "/packages",
+    description:
+      "Explore curated domestic travel packages to Bali, Yogyakarta, Bandung, and Bromo for families, schools, and corporate groups.",
+  },
+  {
+    name: "Gallery",
+    href: "/gallery",
+    description:
+      "Memories made along the way. Browse real moments and destination highlights from Mandiri Pribumi journeys across Indonesia.",
+  },
+] as const;
+
+export type BreadcrumbItem = {
+  name: string;
+  path?: string;
+  url?: string;
+  href?: string;
+};
+
+export function buildBreadcrumbJsonLd(items: BreadcrumbItem[], baseId = SITE_URL) {
+  const hasHome =
+    items[0]?.name.toLowerCase() === "home" ||
+    items[0]?.path === "/" ||
+    items[0]?.href === "/";
+  const allItems: BreadcrumbItem[] = hasHome
+    ? items
+    : [{ name: "Home", path: "/" }, ...items];
+
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${baseId}#breadcrumb`,
+    itemListElement: allItems.map((item, index) => {
+      const path = item.path ?? item.href ?? "";
+      const targetUrl = item.url
+        ? item.url
+        : path.startsWith("http")
+        ? path
+        : `${SITE_URL}${path === "/" ? "" : path}`;
+
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        item: targetUrl,
+      };
+    }),
+  };
+}
+
+export function buildSiteNavigationElementJsonLd() {
+  return SITE_NAVIGATION_ITEMS.map((item) => ({
+    "@type": "SiteNavigationElement",
+    "@id": `${SITE_URL}${item.href}#navigation`,
+    name: item.name,
+    url: `${SITE_URL}${item.href}`,
+    description: item.description,
+  }));
+}
+
+export function buildOrganizationJsonLd() {
+  return {
+    "@type": ["Organization", "TravelAgency"],
+    "@id": `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    legalName: `${SITE_NAME} Tour & Travel`,
+    url: SITE_URL,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/icon-512.png`,
+      width: 512,
+      height: 512,
+    },
+    image: `${SITE_URL}${DEFAULT_OG_IMAGE.url}`,
+    description: SITE_DESCRIPTION,
+    foundingDate: "2004",
+    areaServed: "Indonesia",
+    address: [
+      {
+        "@type": "PostalAddress",
+        addressLocality: "Bandung",
+        addressRegion: "West Java",
+        addressCountry: "ID",
+      },
+      {
+        "@type": "PostalAddress",
+        addressLocality: "Semarang",
+        addressRegion: "Central Java",
+        addressCountry: "ID",
+      },
+    ],
+  };
+}
+
+export function buildWebSiteJsonLd() {
+  return {
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: `${SITE_NAME} Tour & Travel`,
+    description: SITE_DESCRIPTION,
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    inLanguage: "en-US",
+  };
+}
+
+export function buildPackageDetailJsonLd(item: GalleryItem) {
+  const url = `${SITE_URL}/packages/${item.slug}`;
+  const numericPrice = item.price.replace(/[^\d]/g, "");
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildBreadcrumbJsonLd(
+        [
+          { name: "Home", path: "/" },
+          { name: "Packages", path: "/packages" },
+          { name: `${item.tripLabel} — ${item.title}`, path: `/packages/${item.slug}` },
+        ],
+        url
+      ),
+      {
+        "@type": "TouristTrip",
+        "@id": `${url}#trip`,
+        name: `${item.tripLabel} ${item.title}`,
+        description: item.description,
+        touristType: item.tripLabel,
+        url,
+        image: `${SITE_URL}${item.heroImage || item.image}`,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        ...(numericPrice
+          ? {
+              offers: {
+                "@type": "Offer",
+                price: numericPrice,
+                priceCurrency: "IDR",
+                availability: "https://schema.org/InStock",
+                url,
+              },
+            }
+          : {}),
+      },
+    ],
+  };
+}
+
 export function buildPageMetadata({
   title,
   description,
@@ -46,6 +205,17 @@ export function buildPageMetadata({
     title,
     description,
     alternates: { canonical: url },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     openGraph: {
       type: "website",
       locale: "en_US",

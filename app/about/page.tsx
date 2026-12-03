@@ -12,6 +12,7 @@ import {
   AboutValuesMosaic,
 } from "@/components/MandiriSvg";
 import { buildPageMetadata } from "@/lib/seo";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About Us",
@@ -36,6 +37,7 @@ const milestones = [
 export default function AboutPage() {
   return (
     <>
+      <SectionPageJsonLd section="about" />
       <Navbar />
       <main className="w-full overflow-x-hidden">
         {/* 1. ABOUT HERO */}

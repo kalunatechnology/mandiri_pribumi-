@@ -6,6 +6,7 @@ import PackagesCatalog from "@/components/PackagesCatalog";
 import { PackagesHeroDiamonds } from "@/components/MandiriSvg";
 import { listActivePackages } from "@/data/repositories/packages";
 import { buildPageMetadata } from "@/lib/seo";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Packages",
@@ -19,6 +20,7 @@ export default function PackagesPage() {
 
   return (
     <>
+      <SectionPageJsonLd section="packages" />
       <Navbar />
       <main className="w-full overflow-x-hidden">
         {/* 1. PACKAGES HERO */}

@@ -9,7 +9,11 @@ import {
   SITE_DESCRIPTION,
   SITE_KEYWORDS,
   DEFAULT_OG_IMAGE,
+  buildOrganizationJsonLd,
+  buildSiteNavigationElementJsonLd,
+  buildWebSiteJsonLd,
 } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import { ContactModalProvider } from "@/components/ContactModal";
 
 const sora = localFont({
@@ -48,6 +52,17 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   category: "travel",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -77,35 +92,19 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "TravelAgency",
-        "@id": `${SITE_URL}/#organization`,
-        name: SITE_NAME,
-        url: SITE_URL,
-        logo: `${SITE_URL}/icon-512.png`,
-        description: SITE_DESCRIPTION,
-        foundingDate: "2004",
-        areaServed: "Indonesia",
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: SITE_NAME,
-        publisher: { "@id": `${SITE_URL}/#organization` },
-      },
-    ],
-  };
-
   return (
     <html lang="en" className={`${sora.variable} ${gveretLevin.variable}`}>
       <body className="min-h-screen bg-white text-[#111111] antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        <JsonLd
+          id="root-schema"
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              buildOrganizationJsonLd(),
+              buildWebSiteJsonLd(),
+              ...buildSiteNavigationElementJsonLd(),
+            ],
+          }}
         />
         <ContactModalProvider>{children}</ContactModalProvider>
       </body>

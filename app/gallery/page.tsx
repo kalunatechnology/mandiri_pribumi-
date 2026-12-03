@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import GalleryCatalog from "@/components/GalleryCatalog";
 import { listActiveGallery } from "@/data/repositories/gallery";
 import { buildPageMetadata } from "@/lib/seo";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Gallery",
@@ -17,6 +18,7 @@ export default function GalleryPage() {
 
   return (
     <>
+      <SectionPageJsonLd section="gallery" />
       <Navbar />
       <main className="mx-auto max-w-[1440px] px-6 pb-24 pt-16 md:px-12 md:pt-20 lg:px-16">
         <div className="text-center">

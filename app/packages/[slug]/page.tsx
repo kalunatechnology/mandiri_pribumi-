@@ -10,7 +10,8 @@ import {
   getPackageDetailBySlug,
   listActivePackages,
 } from "@/data/repositories/packages";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPackageDetailJsonLd, buildPageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 
 export function generateStaticParams() {
   return listActivePackages().map((pkg) => ({ slug: pkg.slug }));
@@ -49,11 +50,14 @@ async function PackageDetailContent({
   }
 
   return (
-    <GalleryDetailClient
-      item={item}
-      backHref="/packages"
-      backLabel="Back to Packages"
-    />
+    <>
+      <JsonLd id={`package-schema-${item.slug}`} data={buildPackageDetailJsonLd(item)} />
+      <GalleryDetailClient
+        item={item}
+        backHref="/packages"
+        backLabel="Back to Packages"
+      />
+    </>
   );
 }
 
