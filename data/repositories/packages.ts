@@ -1,5 +1,6 @@
 import { getDb } from "@/lib/db";
 import { listActiveGallery } from "@/data/repositories/gallery";
+import { PACKAGE_DETAILS } from "@/data/package-details";
 import type { GalleryItem, PackageCategory, TravelPackage } from "@/lib/types";
 
 interface PackageRow {
@@ -62,6 +63,35 @@ const destinationHeroMap: Record<string, string> = {
 export function getPackageDetailBySlug(slug: string): GalleryItem | null {
   const pkg = getPackageBySlug(slug);
   if (!pkg) return null;
+
+  const rich = PACKAGE_DETAILS[pkg.slug];
+  if (rich) {
+    return {
+      id: pkg.id,
+      slug: pkg.slug,
+      tag: pkg.category,
+      category: "Destinations",
+      tripLabel: pkg.category,
+      title: pkg.title,
+      location: `${pkg.title}, Indonesia`,
+      description: rich.description,
+      image: pkg.image,
+      imageAlt: pkg.imageAlt,
+      heroImage: rich.heroImage,
+      galleryImages: rich.galleryImages,
+      price: rich.price,
+      priceUnit: rich.priceUnit,
+      duration: rich.duration,
+      transport: rich.transport,
+      accommodation: rich.accommodation,
+      itinerary: rich.itinerary,
+      facilities: rich.facilities,
+      excludes: rich.excludes,
+      testimonials: rich.testimonials,
+      sortOrder: pkg.sortOrder,
+      isActive: pkg.isActive,
+    };
+  }
 
   const galleryItems = listActiveGallery();
   const titleLower = pkg.title.toLowerCase();
