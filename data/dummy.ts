@@ -41,230 +41,218 @@ export const dummyStats: Omit<CompanyStat, "id">[] = [
 
 export const dummyPackages: Omit<TravelPackage, "id">[] = [
   {
-    slug: "bali-family-trip",
-    category: "Family Trip",
-    title: "Bali",
-    description:
-      "A balanced island escape with family-friendly sights, culture, and time to unwind.",
-    image: "/images/dest-bali.webp",
-    imageAlt: "Bali cultural heritage gateway",
-    theme: "yellow",
-    duration: "4D3N",
-    highlights: [
-      "Uluwatu Temple & Kecak Sunset",
-      "Ubud Cultural Village & Rice Terrace",
-      "Nusa Dua Family Beach Day",
-      "Authentic Balinese Culinary Experience",
+    "slug": "karimunjawa",
+    "category": "Family Trip",
+    "title": "Karimun Jawa",
+    "description": "Paket wisata bahari menikmati pantai eksotis, snorkeling, dan sunset di Kepulauan Karimunjawa.",
+    "image": "/images/dest-karimunjawa.webp",
+    "imageAlt": "Wisata Bahari Kepulauan Karimunjawa",
+    "theme": "yellow",
+    "duration": "3D2N",
+    "highlights": [
+      "Penyeberangan → check-in → Pantai Tanjung Gelam",
+      "Island hopping (Pulau Menjangan, Cemara, Sikecil) + snorkeling",
+      "Belanja souvenir → penyeberangan pulang"
     ],
-    includes: [
-      "Private AC Coach & Experienced Guide",
-      "4-Star Family Resort Accommodation",
-      "Daily Breakfast & Curated Meals",
-      "All Entrance Tickets & Travel Insurance",
+    "includes": [
+      "Tiket kapal cepat PP",
+      "Homestay 2 malam + sarapan",
+      "Snorkeling gear & guide",
+      "Island hopping 4 pulau",
+      "Makan siang 3x"
     ],
-    sortOrder: 1,
-    isActive: true,
+    "sortOrder": 1,
+    "isActive": true
   },
   {
-    slug: "yogyakarta-school-trip",
-    category: "School Trip",
-    title: "Yogyakarta",
-    description:
-      "A cultural journey through heritage sites, local arts, and memorable learning experiences.",
-    image: "/images/dest-yogyakarta.webp",
-    imageAlt: "Tugu Yogyakarta landmark",
-    theme: "red",
-    duration: "3D2N",
-    highlights: [
-      "Borobudur & Prambanan Heritage Study",
-      "Taman Pintar & Keraton Yogyakarta",
-      "Batik & Pottery Workshop in Kasongan",
-      "Malioboro Night Cultural Walk",
+    "slug": "bromo",
+    "category": "Family Trip",
+    "title": "Bromo",
+    "description": "Trip singkat mengejar sunrise ikonik Bromo dan menjelajah kawah serta savana.",
+    "image": "/images/dest-bromo-card.webp",
+    "imageAlt": "Golden Sunrise Gunung Bromo",
+    "theme": "red",
+    "duration": "2D1N",
+    "highlights": [
+      "Tiba → check-in → sunset Penanjakan",
+      "Sunrise Penanjakan → kawah Bromo → savana → pulang"
     ],
-    includes: [
-      "Executive Tourism Bus & Tour Leader",
-      "Student-Friendly Hotel Accommodation",
-      "Full Board Meals & Mineral Water",
-      "Educational Activity Materials & Documentation",
+    "includes": [
+      "Jeep 4x4 sunrise tour",
+      "Guest house 1 malam",
+      "Tiket masuk TN Bromo",
+      "Guide lokal",
+      "Sarapan & makan malam"
     ],
-    sortOrder: 2,
-    isActive: true,
+    "sortOrder": 2,
+    "isActive": true
   },
   {
-    slug: "bandung-family-trip",
-    category: "Family Trip",
-    title: "Bandung",
-    description:
-      "Refreshing highland scenery paired with engaging activities for stronger teams.",
-    image: "/images/dest-bandung.webp",
-    imageAlt: "Gedung Sate Bandung landmark",
-    theme: "green",
-    duration: "3D2N",
-    highlights: [
-      "Lembang Highland & Pine Forest",
-      "Gedung Sate & Braga Heritage Tour",
-      "Tangkuban Perahu Crater Exploration",
-      "Local Sundanese Culinary & Souvenir Stop",
+    "slug": "bali",
+    "category": "Family Trip",
+    "title": "Bali",
+    "description": "Paket lengkap menikmati pantai, budaya, dan alam Ubud dalam satu perjalanan.",
+    "image": "/images/dest-bali.webp",
+    "imageAlt": "Bali GWK landmark",
+    "theme": "green",
+    "duration": "4D3N",
+    "highlights": [
+      "Tiba → Tanah Lot sunset",
+      "Nusa Penida day trip",
+      "Ubud (Tegalalang, Monkey Forest, Tegenungan)",
+      "Uluwatu → Kuta → pulang"
     ],
-    includes: [
-      "Private Transport & Local Tour Coordinator",
-      "Selected Highland Hotel or Villa",
-      "Daily Breakfast, Lunch & Dinner",
-      "Attraction Passes & Group Documentation",
+    "includes": [
+      "Hotel 3 malam + sarapan",
+      "Bus pariwisata + driver",
+      "Tiket masuk objek wisata",
+      "Guide lokal",
+      "Makan 7x"
     ],
-    sortOrder: 3,
-    isActive: true,
+    "sortOrder": 3,
+    "isActive": true
   },
   {
-    slug: "bali-corporate-trip",
-    category: "Corporate Trip",
-    title: "Bali",
-    description:
-      "A balanced island escape with family-friendly sights, culture, and time to unwind.",
-    image: "/images/dest-bali.webp",
-    imageAlt: "Bali corporate retreat",
-    theme: "yellow",
-    duration: "4D3N",
-    highlights: [
-      "Executive Team Building at Jimbaran",
-      "Gala Dinner & Cultural Performance",
-      "Ubud Rafting & ATV Adventure",
-      "Seamless Airport & Resort Transfers",
+    "slug": "yogyakarta",
+    "category": "Family Trip",
+    "title": "Yogyakarta",
+    "description": "Menyelami budaya Keraton, candi bersejarah, dan keindahan alam perbukitan Jogja.",
+    "image": "/images/dest-yogyakarta.webp",
+    "imageAlt": "Tugu Yogyakarta landmark",
+    "theme": "red",
+    "duration": "3D2N",
+    "highlights": [
+      "Malioboro → Keraton → Tamansari",
+      "Borobudur → Punthuk Setumbu → Prambanan",
+      "HeHa Ocean View → belanja → pulang"
     ],
-    includes: [
-      "Executive Coach & Dedicated Event Crew",
-      "5-Star Resort & Meeting Room Setup",
-      "Gala Dinner & Full Catering",
-      "Documentation & Custom Company Merch",
+    "includes": [
+      "Hotel 2 malam + sarapan",
+      "Bus pariwisata full AC",
+      "Tiket masuk Candi Borobudur & Prambanan",
+      "Guide berlisensi",
+      "Makan 5x"
     ],
-    sortOrder: 4,
-    isActive: true,
+    "sortOrder": 4,
+    "isActive": true
   },
   {
-    slug: "yogyakarta-group-tour",
-    category: "Group Tour",
-    title: "Yogyakarta",
-    description:
-      "A cultural journey through heritage sites, local arts, and memorable learning experiences.",
-    image: "/images/dest-yogyakarta.webp",
-    imageAlt: "Yogyakarta group tour",
-    theme: "red",
-    duration: "3D2N",
-    highlights: [
-      "Merapi Lava Jeep Adventure",
-      "Prambanan Ramayana Ballet Evening",
-      "HeHa Sky View & Pine Forest",
-      "Traditional Gudeg Culinary Stop",
+    "slug": "study-tour-jakarta",
+    "category": "School Trip",
+    "title": "Jakarta",
+    "description": "Kunjungan edukatif ke museum dan tempat bersejarah di Jakarta.",
+    "image": "/images/dest-jakarta.webp",
+    "imageAlt": "Monas Study Tour Jakarta",
+    "theme": "yellow",
+    "duration": "2D1N",
+    "highlights": [
+      "Monas → Museum Nasional → Kota Tua",
+      "TMII → Ancol → pulang"
     ],
-    includes: [
-      "Tourism Bus & Experienced Crew",
-      "Central City Hotel",
-      "Daily Meals & Snack Box",
-      "All Attraction Tickets",
+    "includes": [
+      "Bus pariwisata",
+      "Hotel 1 malam + sarapan",
+      "Tiket masuk Monas & museum",
+      "Tour leader",
+      "Makan 3x"
     ],
-    sortOrder: 5,
-    isActive: true,
+    "sortOrder": 5,
+    "isActive": true
   },
   {
-    slug: "bandung-corporate-trip",
-    category: "Corporate Trip",
-    title: "Bandung",
-    description:
-      "Refreshing highland scenery paired with engaging activities for stronger teams.",
-    image: "/images/dest-bandung.webp",
-    imageAlt: "Bandung corporate outing",
-    theme: "green",
-    duration: "2D1N",
-    highlights: [
-      "Lembang Outbound & Campfire Session",
-      "Orchid Forest Cikole Team Games",
-      "Ciater Hot Spring Relaxation",
-      "Private Gala Dinner in Highland Venue",
+    "slug": "study-tour-bandung",
+    "category": "School Trip",
+    "title": "Bandung",
+    "description": "Study tour singkat mengenal sains, teknologi, dan budaya Sunda di Bandung.",
+    "image": "/images/dest-bandung.webp",
+    "imageAlt": "Gedung Sate Bandung",
+    "theme": "green",
+    "duration": "2D1N",
+    "highlights": [
+      "Observatorium Bosscha → Museum Geologi → Gedung Sate",
+      "Saung Angklung Udjo → Ciwidey → pulang"
     ],
-    includes: [
-      "Private Bus & Outbound Facilitators",
-      "Resort Accommodation & Meeting Hall",
-      "Full Board Catering & Coffee Breaks",
-      "Sound System, Banner & Photo/Video",
+    "includes": [
+      "Bus pariwisata",
+      "Hotel 1 malam + sarapan",
+      "Tiket masuk museum & observatorium",
+      "Tour leader",
+      "Makan 3x"
     ],
-    sortOrder: 6,
-    isActive: true,
+    "sortOrder": 6,
+    "isActive": true
   },
   {
-    slug: "bali-group-tour",
-    category: "Group Tour",
-    title: "Bali",
-    description:
-      "A balanced island escape with family-friendly sights, culture, and time to unwind.",
-    image: "/images/dest-bali.webp",
-    imageAlt: "Bali group tour",
-    theme: "yellow",
-    duration: "4D3N",
-    highlights: [
-      "Tanah Lot & Bedugul Highland",
-      "Kintamani Volcano Viewpoint",
-      "Penglipuran Traditional Village",
-      "Jimbaran Sunset Seafood Dinner",
+    "slug": "study-tour-yogyakarta",
+    "category": "School Trip",
+    "title": "Yogyakarta",
+    "description": "Program study tour edukatif untuk pelajar mengenal sejarah dan budaya Yogyakarta.",
+    "image": "/images/dest-yogyakarta.webp",
+    "imageAlt": "Study Tour Yogyakarta",
+    "theme": "red",
+    "duration": "3D2N",
+    "highlights": [
+      "Museum Benteng Vredeburg → Malioboro",
+      "Borobudur → Prambanan → kunjungan sekolah",
+      "Tamansari → belanja → pulang"
     ],
-    includes: [
-      "AC Bus & Licensed Bali Guide",
-      "Boutique Hotel Accommodation",
-      "Daily Meals & Mineral Water",
-      "Entrance Fees & Insurance",
+    "includes": [
+      "Bus pariwisata full AC",
+      "Hotel 2 malam + sarapan",
+      "Tiket masuk museum & candi",
+      "Tour leader & guide edukatif",
+      "Makan 5x + snack"
     ],
-    sortOrder: 7,
-    isActive: true,
+    "sortOrder": 7,
+    "isActive": true
   },
   {
-    slug: "yogyakarta-family-trip",
-    category: "Family Trip",
-    title: "Yogyakarta",
-    description:
-      "A cultural journey through heritage sites, local arts, and memorable learning experiences.",
-    image: "/images/dest-yogyakarta.webp",
-    imageAlt: "Yogyakarta family trip",
-    theme: "red",
-    duration: "3D2N",
-    highlights: [
-      "Borobudur Sunrise & Village Cycling",
-      "Ullen Sentalu & Kaliurang",
-      "Parangtritis Sunset Carriage",
-      "Beringharjo & Bakpia Tasting",
+    "slug": "corporate-tour-bali",
+    "category": "Corporate Trip",
+    "title": "Bali",
+    "description": "Gathering perusahaan dengan kombinasi meeting, team building, dan rekreasi di Bali.",
+    "image": "/images/dest-bali.webp",
+    "imageAlt": "Corporate Tour Bali",
+    "theme": "yellow",
+    "duration": "3D2N",
+    "highlights": [
+      "Tiba → meeting → welcome dinner",
+      "Team building → Tanah Lot → gala dinner",
+      "Free time → pulang"
     ],
-    includes: [
-      "Private Family MPV/Van & Driver",
-      "Boutique Heritage Hotel",
-      "Daily Breakfast & Selected Meals",
-      "All Tickets & Parking",
+    "includes": [
+      "Hotel bintang 5 2 malam",
+      "Meeting room + coffee break",
+      "Team building games",
+      "Bus eksekutif + guide",
+      "Gala dinner"
     ],
-    sortOrder: 8,
-    isActive: true,
+    "sortOrder": 8,
+    "isActive": true
   },
   {
-    slug: "bandung-school-trip",
-    category: "School Trip",
-    title: "Bandung",
-    description:
-      "Refreshing highland scenery paired with engaging activities for stronger teams.",
-    image: "/images/dest-bandung.webp",
-    imageAlt: "Bandung school trip",
-    theme: "green",
-    duration: "2D1N",
-    highlights: [
-      "Bosscha Observatory & Science Tour",
-      "Museum Geologi & Gedung Sate",
-      "Saung Angklung Udjo Cultural Show",
-      "Farmhouse & Floating Market Lembang",
+    "slug": "corporate-tour-sukabumi",
+    "category": "Corporate Trip",
+    "title": "Sukabumi",
+    "description": "Outing perusahaan dengan aktivitas alam dan team building di udara sejuk Sukabumi.",
+    "image": "/images/dest-sukabumi.webp",
+    "imageAlt": "Corporate Tour Sukabumi",
+    "theme": "green",
+    "duration": "2D1N",
+    "highlights": [
+      "Tiba → outbound → BBQ & api unggun",
+      "Jelajah alam → games → pulang"
     ],
-    includes: [
-      "Executive School Bus & Tour Leader",
-      "Group Hotel Accommodation",
-      "Full Board Meals & Snack",
-      "Educational Passes & First Aid Kit",
+    "includes": [
+      "Bus pariwisata",
+      "Resort 1 malam + 3x makan",
+      "Outbound & team building",
+      "Guide & instruktur",
+      "Api unggun & BBQ"
     ],
-    sortOrder: 9,
-    isActive: true,
-  },
+    "sortOrder": 9,
+    "isActive": true
+  }
 ];
 
 const defaultItinerary: ItineraryRow[] = [
