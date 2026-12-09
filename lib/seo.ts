@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { GalleryItem } from "@/lib/types";
+import type { GalleryItem, TravelPackage } from "@/lib/types";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.mandiripribumi.com";
@@ -8,9 +8,11 @@ export const SITE_NAME = "Mandiri Pribumi";
 
 export const SITE_TITLE =
   "Mandiri Pribumi | Tour & Travel — Comfortable Domestic Journeys Since 2004";
+export const DEFAULT_TITLE = SITE_TITLE;
 
 export const SITE_DESCRIPTION =
   "Mandiri Pribumi Tour & Travel began in Bandung in 2004, helping families, schools, companies, and communities experience the best domestic destinations across Indonesia.";
+export const DEFAULT_DESCRIPTION = SITE_DESCRIPTION;
 
 export const SITE_KEYWORDS = [
   "Mandiri Pribumi",
@@ -25,6 +27,12 @@ export const SITE_KEYWORDS = [
   "Travel Agency Bandung",
   "Travel Agency Semarang",
 ];
+export const SEO_KEYWORDS = SITE_KEYWORDS;
+
+export const SITE_CONTACT = {
+  telephone: "+62-823-2230-8719",
+  email: "corporate@mandiripribumi.com",
+} as const;
 
 export const DEFAULT_OG_IMAGE = {
   url: "/images/hero-bus.webp",
@@ -107,7 +115,7 @@ export function buildSiteNavigationElementJsonLd() {
 
 export function buildOrganizationJsonLd() {
   return {
-    "@type": ["Organization", "TravelAgency"],
+    "@type": ["Organization", "TravelAgency", "ProfessionalService"],
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
     legalName: `${SITE_NAME} Tour & Travel`,
@@ -122,6 +130,18 @@ export function buildOrganizationJsonLd() {
     description: SITE_DESCRIPTION,
     foundingDate: "2004",
     areaServed: "Indonesia",
+    telephone: SITE_CONTACT.telephone,
+    email: SITE_CONTACT.email,
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: SITE_CONTACT.telephone,
+        email: SITE_CONTACT.email,
+        contactType: "customer service",
+        areaServed: "ID",
+        availableLanguage: ["English", "Indonesian"],
+      },
+    ],
     address: [
       {
         "@type": "PostalAddress",
@@ -148,6 +168,55 @@ export function buildWebSiteJsonLd() {
     description: SITE_DESCRIPTION,
     publisher: { "@id": `${SITE_URL}/#organization` },
     inLanguage: "en-US",
+  };
+}
+
+export function buildHomePageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildBreadcrumbJsonLd([{ name: "Home", path: "/" }], SITE_URL),
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/#webpage`,
+        url: SITE_URL,
+        name: SITE_TITLE,
+        description: SITE_DESCRIPTION,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+        breadcrumb: { "@id": `${SITE_URL}#breadcrumb` },
+        inLanguage: "en-US",
+      },
+    ],
+  };
+}
+
+export function buildPackagesItemListJsonLd(packages: TravelPackage[]) {
+  const url = `${SITE_URL}/packages`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ItemList",
+        "@id": `${url}#itemlist`,
+        name: "Mandiri Pribumi Domestic Travel Packages",
+        url,
+        numberOfItems: packages.length,
+        itemListElement: packages.map((pkg, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: `${SITE_URL}/packages/${pkg.slug}`,
+          item: {
+            "@type": "Service",
+            name: `${pkg.category} — ${pkg.title}`,
+            description: pkg.description,
+            url: `${SITE_URL}/packages/${pkg.slug}`,
+            provider: { "@id": `${SITE_URL}/#organization` },
+            areaServed: "Indonesia",
+          },
+        })),
+      },
+    ],
   };
 }
 
@@ -191,16 +260,60 @@ export function buildPackageDetailJsonLd(item: GalleryItem) {
   };
 }
 
+export function buildGalleryDetailJsonLd(item: GalleryItem) {
+  const url = `${SITE_URL}/gallery/${item.slug}`;
+  const imageUrl = `${SITE_URL}${item.heroImage || item.image}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildBreadcrumbJsonLd(
+        [
+          { name: "Home", path: "/" },
+          { name: "Gallery", path: "/gallery" },
+          { name: `${item.tripLabel} — ${item.title}`, path: `/gallery/${item.slug}` },
+        ],
+        url
+      ),
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#gallery-item`,
+        name: `${item.tripLabel} ${item.title}`,
+        description: item.description,
+        url,
+        image: imageUrl,
+        locationCreated: {
+          "@type": "Place",
+          name: item.location,
+        },
+        creator: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en-US",
+      },
+    ],
+  };
+}
+
 export function buildPageMetadata({
   title,
   description,
   path,
+  image,
 }: {
   title: string;
   description: string;
   path: string;
+  image?: string;
 }): Metadata {
   const url = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+  const ogImage = image
+    ? {
+        url: image,
+        width: 1200,
+        height: 630,
+        alt: `${title} | ${SITE_NAME} Tour & Travel`,
+      }
+    : DEFAULT_OG_IMAGE;
+
   return {
     title,
     description,
@@ -223,13 +336,13 @@ export function buildPageMetadata({
       url,
       title: `${title} | ${SITE_NAME} Tour & Travel`,
       description,
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${SITE_NAME} Tour & Travel`,
       description,
-      images: [DEFAULT_OG_IMAGE.url],
+      images: [ogImage.url],
     },
   };
 }

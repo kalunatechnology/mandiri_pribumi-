@@ -35,6 +35,7 @@ export async function generateMetadata({
     title: `${pkg.category} ${pkg.title}`,
     description: pkg.description,
     path: `/packages/${pkg.slug}`,
+    image: pkg.image,
   });
 }
 

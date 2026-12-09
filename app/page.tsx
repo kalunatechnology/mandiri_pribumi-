@@ -17,7 +17,8 @@ import {
 } from "@/components/MandiriSvg";
 import { listActivePackages } from "@/data/repositories/packages";
 import { listActiveStats } from "@/data/repositories/stats";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildHomePageJsonLd, buildPageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Home",
@@ -32,6 +33,7 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd id="home-schema" data={buildHomePageJsonLd()} />
       <Navbar />
       <main className="w-full overflow-x-hidden">
         {/* 1. HERO SECTION */}

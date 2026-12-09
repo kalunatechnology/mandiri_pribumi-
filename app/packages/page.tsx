@@ -5,7 +5,8 @@ import CTASection from "@/components/CTASection";
 import PackagesCatalog from "@/components/PackagesCatalog";
 import { PackagesHeroDiamonds } from "@/components/MandiriSvg";
 import { listActivePackages } from "@/data/repositories/packages";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPackagesItemListJsonLd, buildPageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -21,6 +22,7 @@ export default function PackagesPage() {
   return (
     <>
       <SectionPageJsonLd section="packages" />
+      <JsonLd id="packages-itemlist-schema" data={buildPackagesItemListJsonLd(packages)} />
       <Navbar />
       <main className="w-full overflow-x-hidden">
         {/* 1. PACKAGES HERO */}

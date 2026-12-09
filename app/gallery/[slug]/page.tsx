@@ -6,7 +6,8 @@ import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import GalleryDetailClient from "@/components/GalleryDetailClient";
 import { getGalleryBySlug, listActiveGallery } from "@/data/repositories/gallery";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildGalleryDetailJsonLd, buildPageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 
 export function generateStaticParams() {
   return listActiveGallery().map((item) => ({ slug: item.slug }));
@@ -30,6 +31,7 @@ export async function generateMetadata({
     title: `${item.tripLabel} ${item.title}`,
     description: item.description,
     path: `/gallery/${item.slug}`,
+    image: item.heroImage || item.image,
   });
 }
 
@@ -44,7 +46,12 @@ async function GalleryDetailContent({
     notFound();
   }
 
-  return <GalleryDetailClient item={item} />;
+  return (
+    <>
+      <JsonLd id={`gallery-schema-${item.slug}`} data={buildGalleryDetailJsonLd(item)} />
+      <GalleryDetailClient item={item} />
+    </>
+  );
 }
 
 function GalleryDetailFallback() {
