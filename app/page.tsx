@@ -17,14 +17,21 @@ import {
 } from "@/components/MandiriSvg";
 import { listActivePackages } from "@/data/repositories/packages";
 import { listActiveStats } from "@/data/repositories/stats";
-import { buildHomePageJsonLd, buildPageMetadata } from "@/lib/seo";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAVIGATION_ITEMS,
+  SITE_TITLE,
+  buildHomePageJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Home",
+  title: SITE_TITLE,
   description:
     "Discover exciting domestic destinations with comfortable journeys, thoughtful service, and experiences made to stay with you since 2004.",
   path: "/",
+  absoluteTitle: true,
 });
 
 export default function HomePage() {
@@ -36,6 +43,26 @@ export default function HomePage() {
       <JsonLd id="home-schema" data={buildHomePageJsonLd()} />
       <Navbar />
       <main className="w-full overflow-x-hidden">
+        {/* Semantic Sitelinks Navigation for Search Crawlers */}
+        <section aria-labelledby="mandiri-brand-overview" className="sr-only">
+          <h2 id="mandiri-brand-overview">{SITE_TITLE}</h2>
+          <p>{SITE_DESCRIPTION}</p>
+          <nav aria-label="Explore Mandiri Pribumi Sitelinks">
+            {SITE_NAVIGATION_ITEMS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                itemProp="url"
+                itemScope
+                itemType="https://schema.org/SiteNavigationElement"
+              >
+                <span itemProp="name">{item.name}</span>
+                <p itemProp="description">{item.description}</p>
+              </Link>
+            ))}
+          </nav>
+        </section>
+
         {/* 1. HERO SECTION */}
         <section className="hero-grid-bg relative pb-12 pt-10 md:pt-14">
           {/* Top-right decorative SVG mosaic */}

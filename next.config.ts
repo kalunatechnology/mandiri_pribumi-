@@ -8,6 +8,21 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "mandiripribumi.com",
+          },
+        ],
+        destination: "https://www.mandiripribumi.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

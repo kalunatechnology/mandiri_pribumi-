@@ -82,9 +82,11 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[], baseId = SITE_URL
     ? items
     : [{ name: "Home", path: "/" }, ...items];
 
+  const breadcrumbId = baseId === SITE_URL ? `${SITE_URL}/#breadcrumb` : `${baseId}#breadcrumb`;
+
   return {
     "@type": "BreadcrumbList",
-    "@id": `${baseId}#breadcrumb`,
+    "@id": breadcrumbId,
     itemListElement: allItems.map((item, index) => {
       const path = item.path ?? item.href ?? "";
       const targetUrl = item.url
@@ -122,9 +124,11 @@ export function buildOrganizationJsonLd() {
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
+      "@id": `${SITE_URL}/#logo`,
       url: `${SITE_URL}/icon-512.png`,
       width: 512,
       height: 512,
+      caption: SITE_NAME,
     },
     image: `${SITE_URL}${DEFAULT_OG_IMAGE.url}`,
     description: SITE_DESCRIPTION,
@@ -163,11 +167,18 @@ export function buildWebSiteJsonLd() {
   return {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     name: `${SITE_NAME} Tour & Travel`,
     description: SITE_DESCRIPTION,
     publisher: { "@id": `${SITE_URL}/#organization` },
     inLanguage: "en-US",
+    hasPart: SITE_NAVIGATION_ITEMS.map((item) => ({
+      "@type": "WebPage",
+      "@id": `${SITE_URL}${item.href}#webpage`,
+      name: item.name,
+      url: `${SITE_URL}${item.href}`,
+      description: item.description,
+    })),
   };
 }
 
@@ -179,12 +190,12 @@ export function buildHomePageJsonLd() {
       {
         "@type": "WebPage",
         "@id": `${SITE_URL}/#webpage`,
-        url: SITE_URL,
+        url: `${SITE_URL}/`,
         name: SITE_TITLE,
         description: SITE_DESCRIPTION,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#organization` },
-        breadcrumb: { "@id": `${SITE_URL}#breadcrumb` },
+        breadcrumb: { "@id": `${SITE_URL}/#breadcrumb` },
         inLanguage: "en-US",
       },
     ],
@@ -236,6 +247,18 @@ export function buildPackageDetailJsonLd(item: GalleryItem) {
         url
       ),
       {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: `${item.tripLabel} ${item.title} | ${SITE_NAME}`,
+        description: item.description,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        mainEntity: { "@id": `${url}#trip` },
+        inLanguage: "en-US",
+      },
+      {
         "@type": "TouristTrip",
         "@id": `${url}#trip`,
         name: `${item.tripLabel} ${item.title}`,
@@ -276,6 +299,18 @@ export function buildGalleryDetailJsonLd(item: GalleryItem) {
         url
       ),
       {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: `${item.tripLabel} ${item.title} | ${SITE_NAME}`,
+        description: item.description,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        mainEntity: { "@id": `${url}#gallery-item` },
+        inLanguage: "en-US",
+      },
+      {
         "@type": "CreativeWork",
         "@id": `${url}#gallery-item`,
         name: `${item.tripLabel} ${item.title}`,
@@ -298,24 +333,27 @@ export function buildPageMetadata({
   description,
   path,
   image,
+  absoluteTitle = false,
 }: {
   title: string;
   description: string;
   path: string;
   image?: string;
+  absoluteTitle?: boolean;
 }): Metadata {
   const url = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+  const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME} Tour & Travel`;
   const ogImage = image
     ? {
         url: image,
         width: 1200,
         height: 630,
-        alt: `${title} | ${SITE_NAME} Tour & Travel`,
+        alt: fullTitle,
       }
     : DEFAULT_OG_IMAGE;
 
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: url },
     robots: {
@@ -334,13 +372,13 @@ export function buildPageMetadata({
       locale: "en_US",
       siteName: SITE_NAME,
       url,
-      title: `${title} | ${SITE_NAME} Tour & Travel`,
+      title: fullTitle,
       description,
       images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | ${SITE_NAME} Tour & Travel`,
+      title: fullTitle,
       description,
       images: [ogImage.url],
     },

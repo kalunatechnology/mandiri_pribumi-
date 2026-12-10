@@ -53,7 +53,12 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   category: "travel",
   alternates: {
-    canonical: SITE_URL,
+    canonical: "/",
+  },
+  appleWebApp: {
+    capable: true,
+    title: SITE_NAME,
+    statusBarStyle: "default",
   },
   robots: {
     index: true,
@@ -75,7 +80,7 @@ export const metadata: Metadata = {
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
     shortcut: ["/favicon.ico"],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
     type: "website",
