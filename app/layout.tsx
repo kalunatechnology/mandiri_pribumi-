@@ -38,6 +38,7 @@ const gveretLevin = localFont({
   ],
   variable: "--font-hand",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
