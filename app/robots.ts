@@ -23,12 +23,17 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: ["/", "/llms.txt"],
-        disallow: ["/api/", "/_next/"],
+        disallow: ["/api/*", "/crm"],
+      },
+      {
+        userAgent: "Googlebot",
+        allow: ["/"],
+        disallow: ["/api/*", "/crm"],
       },
       ...AI_CRAWLERS.map((userAgent) => ({
         userAgent,
         allow: ["/", "/llms.txt"],
-        disallow: ["/api/", "/_next/"],
+        disallow: ["/api/*", "/crm"],
       })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

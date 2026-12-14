@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const CANONICAL_ORIGIN = "https://www.mandiripribumi.com";
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -10,6 +12,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Non-www to canonical www (308 permanent)
       {
         source: "/:path*",
         has: [
@@ -18,7 +21,35 @@ const nextConfig: NextConfig = {
             value: "mandiripribumi.com",
           },
         ],
-        destination: "https://www.mandiripribumi.com/:path*",
+        destination: `${CANONICAL_ORIGIN}/:path*`,
+        permanent: true,
+      },
+      // Vercel preview subdomains to canonical production domain (308 permanent)
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "(?<subdomain>.+)\\.vercel\\.app",
+          },
+        ],
+        destination: `${CANONICAL_ORIGIN}/:path*`,
+        permanent: true,
+      },
+      // Common URL aliases -> canonical base routes (308 permanent)
+      {
+        source: "/pricing",
+        destination: "/packages",
+        permanent: true,
+      },
+      {
+        source: "/work",
+        destination: "/gallery",
+        permanent: true,
+      },
+      {
+        source: "/portfolio",
+        destination: "/gallery",
         permanent: true,
       },
     ];
@@ -40,7 +71,10 @@ const nextConfig: NextConfig = {
       {
         source: "/images/:path*",
         headers: [
-          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
         ],
       },
     ];

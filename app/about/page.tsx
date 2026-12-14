@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
@@ -47,11 +48,14 @@ export default function AboutPage() {
 
           <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-6 md:px-12 lg:grid-cols-12 lg:px-16">
             <div className="lg:col-span-6">
-              <h1 className="text-[46px] font-medium leading-[1.08] tracking-[-0.03em] text-[#111111] sm:text-[58px] xl:text-[68px]">
+              <h1 className="inline-block rounded-full bg-[#FFF0F0] px-4 py-1.5 text-[13px] font-semibold uppercase tracking-wider text-[#FE4445]">
+                About Us
+              </h1>
+              <p className="mt-4 text-[46px] font-medium leading-[1.08] tracking-[-0.03em] text-[#111111] sm:text-[58px] xl:text-[68px]">
                 Getting to know
                 <br />
-                MandiriPribumi.
-              </h1>
+                Mandiri Pribumi.
+              </p>
               <p className="mt-6 max-w-[460px] text-[16px] leading-[1.6] text-[#333333] md:text-[18px]">
                 Discover exciting domestic destinations with comfortable journeys,
                 thoughtful service, and experiences made to stay with you.

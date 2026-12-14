@@ -40,7 +40,7 @@ export default function HomePage() {
 
   return (
     <>
-      <JsonLd id="home-schema" data={buildHomePageJsonLd()} />
+      <JsonLd id="home-webpage-schema" data={buildHomePageJsonLd()} />
       <Navbar />
       <main className="w-full overflow-x-hidden">
         {/* Semantic Sitelinks Navigation for Search Crawlers */}
@@ -379,6 +379,15 @@ export default function HomePage() {
                   </Link>
                 </div>
               </div>
+            </div>
+
+            <div className="mt-10 flex justify-center">
+              <Link
+                href="/gallery"
+                className="inline-flex items-center gap-2 rounded-full border border-[#CCCCCC] bg-white px-7 py-3 text-[13px] font-medium text-[#111111] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#111111] hover:shadow-sm"
+              >
+                Explore Full Gallery <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </MotionReveal>
         </section>

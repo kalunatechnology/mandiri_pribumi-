@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
+import { BRAND, SITE_URL } from "@/lib/seo/brand";
 import type { GalleryItem, TravelPackage } from "@/lib/types";
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.mandiripribumi.com";
+export { BRAND, SITE_URL };
 
-export const SITE_NAME = "Mandiri Pribumi";
-
-export const SITE_TITLE =
-  "Mandiri Pribumi | Tour & Travel — Comfortable Domestic Journeys Since 2004";
+export const SITE_NAME = BRAND.name;
+export const SITE_TITLE = `${BRAND.name} | Tour & Travel — ${BRAND.tagline}`;
 export const DEFAULT_TITLE = SITE_TITLE;
-
-export const SITE_DESCRIPTION =
-  "Mandiri Pribumi Tour & Travel began in Bandung in 2004, helping families, schools, companies, and communities experience the best domestic destinations across Indonesia.";
+export const SITE_DESCRIPTION = BRAND.description;
 export const DEFAULT_DESCRIPTION = SITE_DESCRIPTION;
 
 export const SITE_KEYWORDS = [
@@ -30,15 +26,15 @@ export const SITE_KEYWORDS = [
 export const SEO_KEYWORDS = SITE_KEYWORDS;
 
 export const SITE_CONTACT = {
-  telephone: "+62-823-2230-8719",
-  email: "corporate@mandiripribumi.com",
+  telephone: BRAND.phone,
+  email: BRAND.email,
 } as const;
 
 export const DEFAULT_OG_IMAGE = {
-  url: "/images/hero-bus.webp",
-  width: 1200,
-  height: 630,
-  alt: "Mandiri Pribumi Tour & Travel — Create unforgettable memories",
+  url: BRAND.heroImage.url,
+  width: BRAND.heroImage.width,
+  height: BRAND.heroImage.height,
+  alt: BRAND.heroImage.alt,
 };
 
 /**
@@ -82,7 +78,8 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[], baseId = SITE_URL
     ? items
     : [{ name: "Home", path: "/" }, ...items];
 
-  const breadcrumbId = baseId === SITE_URL ? `${SITE_URL}/#breadcrumb` : `${baseId}#breadcrumb`;
+  const breadcrumbId =
+    baseId === SITE_URL ? `${SITE_URL}/#breadcrumb` : `${baseId}#breadcrumb`;
 
   return {
     "@type": "BreadcrumbList",
@@ -117,49 +114,71 @@ export function buildSiteNavigationElementJsonLd() {
 
 export function buildOrganizationJsonLd() {
   return {
-    "@type": ["Organization", "TravelAgency", "ProfessionalService"],
+    "@type": ["Organization", "TravelAgency", "LocalBusiness"],
     "@id": `${SITE_URL}/#organization`,
-    name: SITE_NAME,
-    legalName: `${SITE_NAME} Tour & Travel`,
+    name: BRAND.name,
+    legalName: BRAND.legalName,
+    alternateName: [...BRAND.alternateNames],
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
       "@id": `${SITE_URL}/#logo`,
-      url: `${SITE_URL}/icon-512.png`,
-      width: 512,
-      height: 512,
-      caption: SITE_NAME,
+      url: BRAND.logo.url,
+      width: BRAND.logo.width,
+      height: BRAND.logo.height,
+      caption: BRAND.logo.caption,
     },
-    image: `${SITE_URL}${DEFAULT_OG_IMAGE.url}`,
-    description: SITE_DESCRIPTION,
-    foundingDate: "2004",
-    areaServed: "Indonesia",
-    telephone: SITE_CONTACT.telephone,
-    email: SITE_CONTACT.email,
+    image: BRAND.heroImage.absoluteUrl,
+    description: BRAND.description,
+    foundingDate: BRAND.foundingDate,
+    founder: {
+      "@type": "Person",
+      name: BRAND.founder.name,
+      jobTitle: BRAND.founder.jobTitle,
+    },
+    areaServed: [...BRAND.areaServed],
+    telephone: BRAND.phone,
+    email: BRAND.email,
+    sameAs: [...BRAND.sameAs],
+    knowsAbout: [...BRAND.knowsAbout],
+    hasMap: BRAND.hasMap,
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: BRAND.geo.latitude,
+      longitude: BRAND.geo.longitude,
+    },
     contactPoint: [
       {
         "@type": "ContactPoint",
-        telephone: SITE_CONTACT.telephone,
-        email: SITE_CONTACT.email,
+        telephone: BRAND.phone,
+        email: BRAND.email,
         contactType: "customer service",
         areaServed: "ID",
         availableLanguage: ["English", "Indonesian"],
       },
     ],
-    address: [
-      {
-        "@type": "PostalAddress",
-        addressLocality: "Bandung",
-        addressRegion: "West Java",
-        addressCountry: "ID",
-      },
-      {
-        "@type": "PostalAddress",
-        addressLocality: "Semarang",
-        addressRegion: "Central Java",
-        addressCountry: "ID",
-      },
-    ],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: BRAND.address.streetAddress,
+      addressLocality: BRAND.address.addressLocality,
+      addressRegion: BRAND.address.addressRegion,
+      postalCode: BRAND.address.postalCode,
+      addressCountry: BRAND.address.addressCountry,
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      "@id": `${SITE_URL}/#offer-catalog`,
+      name: `${BRAND.name} Domestic Travel Services`,
+      itemListElement: BRAND.services.map((service) => ({
+        "@type": "Service",
+        "@id": `${SITE_URL}/packages#${service.slug}`,
+        name: service.name,
+        description: service.description,
+        url: `${SITE_URL}/packages`,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: "Indonesia",
+      })),
+    },
   };
 }
 
@@ -168,8 +187,8 @@ export function buildWebSiteJsonLd() {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     url: `${SITE_URL}/`,
-    name: `${SITE_NAME} Tour & Travel`,
-    description: SITE_DESCRIPTION,
+    name: `${BRAND.name} Tour & Travel`,
+    description: BRAND.description,
     publisher: { "@id": `${SITE_URL}/#organization` },
     inLanguage: "en-US",
     hasPart: SITE_NAVIGATION_ITEMS.map((item) => ({
@@ -342,7 +361,7 @@ export function buildPageMetadata({
   absoluteTitle?: boolean;
 }): Metadata {
   const url = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
-  const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME} Tour & Travel`;
+  const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
   const ogImage = image
     ? {
         url: image,

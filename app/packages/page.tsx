@@ -29,13 +29,16 @@ export default function PackagesPage() {
         <section className="relative overflow-hidden pb-12 pt-10 md:pb-20 md:pt-16 lg:flex lg:min-h-[680px] lg:items-center lg:py-24 xl:min-h-[740px]">
           <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-10 px-6 md:px-12 lg:grid-cols-12 lg:px-16">
             <div className="relative z-10 lg:col-span-6">
-              <h1 className="text-[48px] font-medium leading-[1.08] tracking-[-0.03em] text-[#111111] sm:text-[60px] xl:text-[70px]">
+              <h1 className="inline-block rounded-full bg-[#FFF0F0] px-4 py-1.5 text-[13px] font-semibold uppercase tracking-wider text-[#FE4445]">
+                Packages
+              </h1>
+              <p className="mt-4 text-[48px] font-medium leading-[1.08] tracking-[-0.03em] text-[#111111] sm:text-[60px] xl:text-[70px]">
                 Discover
                 <br />
                 our travel
                 <br />
                 packages.
-              </h1>
+              </p>
               <p className="mt-6 max-w-[440px] text-[16px] leading-[1.6] text-[#333333] md:text-[18px]">
                 Find the perfect destination for your next unforgettable experience.
               </p>

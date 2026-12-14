@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL, SITE_NAVIGATION_ITEMS } from "@/lib/seo";
 import { dummyGallery, dummyPackages } from "@/data/dummy";
 import { listActiveGallery } from "@/data/repositories/gallery";
 import { listActivePackages } from "@/data/repositories/packages";
@@ -23,18 +23,27 @@ function getGallerySlugs(): string[] {
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  const staticPages: MetadataRoute.Sitemap = [
-    { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
-    { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE_URL}/packages`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE_URL}/gallery`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+  const homePage: MetadataRoute.Sitemap = [
+    {
+      url: SITE_URL,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
   ];
+
+  const pillarPages: MetadataRoute.Sitemap = SITE_NAVIGATION_ITEMS.map((item) => ({
+    url: `${SITE_URL}${item.href}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
 
   const packagePages: MetadataRoute.Sitemap = getPackageSlugs().map((slug) => ({
     url: `${SITE_URL}/packages/${slug}`,
     lastModified: now,
     changeFrequency: "monthly",
-    priority: 0.8,
+    priority: 0.7,
   }));
 
   const galleryPages: MetadataRoute.Sitemap = getGallerySlugs().map((slug) => ({
@@ -44,5 +53,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...packagePages, ...galleryPages];
+  return [...homePage, ...pillarPages, ...packagePages, ...galleryPages];
 }

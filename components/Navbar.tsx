@@ -5,12 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MandiriLogoMark } from "@/components/MandiriSvg";
 import { useContactModal } from "@/components/ContactModal";
+import { SITE_NAVIGATION_ITEMS } from "@/lib/seo";
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Packages", href: "/packages" },
-  { label: "Gallery", href: "/gallery" },
+  { name: "Home", href: "/" },
+  ...SITE_NAVIGATION_ITEMS.map((item) => ({ name: item.name, href: item.href })),
 ];
 
 export default function Navbar() {
@@ -61,7 +60,7 @@ export default function Navbar() {
                     : "font-normal text-[#444444] hover:text-[#111111]"
                 }`}
               >
-                {item.label}
+                {item.name}
                 {active && (
                   <span className="absolute inset-x-0 -bottom-0.5 h-[2.5px] rounded-full bg-[#FE4445]" />
                 )}
@@ -113,7 +112,7 @@ export default function Navbar() {
                     active ? "font-semibold text-[#FE4445]" : "text-[#333333]"
                   }`}
                 >
-                  {item.label}
+                  {item.name}
                 </Link>
               );
             })}

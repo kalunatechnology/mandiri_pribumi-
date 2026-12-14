@@ -7,7 +7,7 @@ const SECTIONS = {
     title: "About Us",
     type: "AboutPage",
     description:
-      "Getting to know Mandiri Pribumi Tour & Travel — founded in Bandung in 2004, two decades of comfortable domestic journeys across Indonesia.",
+      "Getting to know Mandiri Pribumi — founded in Bandung in 2004, bringing two decades of trusted domestic travel across Indonesia.",
     ancestors: [] as { name: string; path: string }[],
   },
   packages: {
@@ -15,7 +15,7 @@ const SECTIONS = {
     title: "Packages",
     type: "CollectionPage",
     description:
-      "Explore curated domestic travel packages across Bali, Yogyakarta, Bandung, and Bromo for Family Trips, School Trips, Corporate Trips, and Group Tours.",
+      "Explore curated domestic travel packages to Bali, Yogyakarta, Bandung, and Bromo for families, schools, and corporate groups.",
     ancestors: [] as { name: string; path: string }[],
   },
   gallery: {
@@ -23,7 +23,7 @@ const SECTIONS = {
     title: "Gallery",
     type: "CollectionPage",
     description:
-      "Every destination has a story. Browse real moments and curated photo highlights from Mandiri Pribumi domestic journeys across Indonesia.",
+      "Memories made along the way. Browse real moments and destination highlights from Mandiri Pribumi journeys across Indonesia.",
     ancestors: [] as { name: string; path: string }[],
   },
 } as const;

@@ -98,6 +98,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE.url],
   },
+  manifest: "/manifest.webmanifest",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -105,7 +106,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${sora.variable} ${gveretLevin.variable}`}>
       <body className="min-h-screen bg-white text-[#111111] antialiased">
         <JsonLd
-          id="root-schema"
+          id="root-entity-graph"
           data={{
             "@context": "https://schema.org",
             "@graph": [
